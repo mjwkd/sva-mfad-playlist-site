@@ -595,6 +595,24 @@ body.dark .np .npc .ic:hover { background: rgba(255,255,255,.08); }
 .gname { font-size: 18px !important; line-height: 22px !important; margin-top: 14px !important; }
 .gmeta { font-size: 13px !important; margin-top: 4px !important; }
 @media (max-width: 720px) { .gridv { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; } }
+
+/* Masthead in normal flow, so the nav, Apply Now and the LP caption never draw on top of each other.
+   When the menu no longer fits beside the LP, it moves to its own row under the seal (class .navrow, set by JS) instead of hiding. */
+.masthead { height: auto; min-height: 178px; flex-wrap: wrap; }
+.masthead .lp { flex: none; }
+.topnav { display: flex; position: static; flex: none; margin: 20px 0 0 max(24px, calc(43.6% - 496px)); gap: 0 clamp(18px, 2vw, 30px); }
+.topnav div { flex: none; }
+.applynow { position: static; flex: none; margin: 20px 0 0 auto; padding-left: 24px; white-space: nowrap; }
+.masthead.navrow .applynow { order: 2; }
+.masthead.navrow .topnav { order: 3; flex: 1 1 100%; flex-wrap: wrap; gap: 20px 30px; margin: 4px 0 8px; }
+@media (max-width: 900px) { .topnav { display: flex; } }
+@media (max-width: 640px) { .masthead .lp { order: 2; flex-basis: 100%; } .masthead.navrow .applynow { order: 1; } .applynow { margin-top: 12px; } .topnav { font-size: 16px; } }
+/* Home LP: caption follows the site colour, and the record gets lighter grooves and a rim in Dark mode */
+.lp { color: var(--site-fg); }
+body.dark .disc {
+  background: conic-gradient(from 20deg, transparent 0 8%, rgba(255,255,255,.10) 13%, transparent 19% 58%, rgba(255,255,255,.10) 63%, transparent 69%),
+    repeating-radial-gradient(circle, #3a3a3e 0 1.5px, #242427 1.5px 3.5px);
+  box-shadow: 0 0 0 1px #5a5a5e; }
 </style>
 
 <header class="site">
@@ -1107,6 +1125,21 @@ addEventListener("resize", () => { pinList(); if (!$list.hidden) placeList(); })
   show(); setPlay(false);
 })();
 
+
+// Masthead: if the menu would collide with the LP or Apply Now (font widths vary per machine), give it its own row
+(() => {
+  const mh = document.querySelector(".masthead"), nav = mh && mh.querySelector(".topnav"), ap = mh && mh.querySelector(".applynow"), lp = mh && mh.querySelector(".lp");
+  if (!mh || !nav || !ap || !lp) return;
+  const fit = () => {
+    mh.classList.remove("navrow");
+    const n = nav.getBoundingClientRect(), a = ap.getBoundingClientRect(), l = lp.getBoundingClientRect();
+    if (!n.width) return;
+    if (n.top > l.top + 40 || a.top > n.top + 4 || n.right + 20 > a.left || n.left < l.right + 20) mh.classList.add("navrow");
+  };
+  new ResizeObserver(fit).observe(mh);
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener("hashchange", () => requestAnimationFrame(fit));
+})();
 </script>
 
 </body></html>
