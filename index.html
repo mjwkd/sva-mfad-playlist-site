@@ -725,12 +725,22 @@ let PLAYLISTS = [
   { name: "Swiss Grid Sunday", curator: "Faculty name", dot: "#ff7bcd", sleeve: "#e4e4e1", cover: 2, tracks: [6, 7, 16, 17, 18] },
   { name: "Pantone Mood Board", curator: "Faculty name", dot: "#ff2198", sleeve: "#e4e4e1", cover: 3, tracks: [8, 9, 19, 20, 21] },
   { name: "Lorem Ipsum Disco", curator: "Faculty name", dot: "#90c400", sleeve: "#e4e4e1", cover: 4, tracks: [10, 22, 23, 24, 25] },
-  // DEMO: five extra placeholder playlists so the list has 10 and its scrolling can be seen. Delete these lines when real playlists come in.
+  // DEMO: fifteen extra placeholder playlists so the list has 20 and its scrolling can be seen. Delete these lines when real playlists come in.
   { name: "Helvetica Forever", curator: "Faculty name", dot: "#2d4bff", tracks: [0, 3, 6, 9, 11, 12] },
   { name: "Bleed 3mm", curator: "Faculty name", dot: "#b8323a", tracks: [1, 4, 7, 10, 13] },
   { name: "Crit Night", curator: "Faculty name", dot: "#ffcc1f", tracks: [5, 2, 8, 14, 15] },
   { name: "Thesis Panic", curator: "Faculty name", dot: "#ff5fa2", tracks: [6, 9, 0, 16, 17] },
   { name: "Ink Trap Blues", curator: "Faculty name", dot: "#1b1b1b", tracks: [9, 7, 3, 1, 18, 19] },
+  { name: "Default Font Energy", curator: "Faculty name", dot: "#2d4bff", tracks: [0, 4, 8, 11, 12] },
+  { name: "Widows & Orphans", curator: "Faculty name", dot: "#b8323a", tracks: [3, 7, 0, 13, 14, 15] },
+  { name: "Export at 2x", curator: "Faculty name", dot: "#1d3fd8", tracks: [6, 10, 3, 15, 16] },
+  { name: "Moodboard Monday", curator: "Faculty name", dot: "#8fa7c4", tracks: [9, 2, 6, 17, 18, 19] },
+  { name: "Rich Black", curator: "Faculty name", dot: "#d01818", tracks: [1, 5, 9, 19, 20] },
+  { name: "Hairline Rule", curator: "Faculty name", dot: "#ffcc1f", tracks: [4, 8, 1, 21, 22, 23] },
+  { name: "Baseline Shift", curator: "Faculty name", dot: "#ff5fa2", tracks: [7, 0, 4, 23, 24] },
+  { name: "Comic Sans Confessions", curator: "Faculty name", dot: "#d62bff", tracks: [10, 3, 7, 25, 11, 12] },
+  { name: "Gutter Talk", curator: "Faculty name", dot: "#ff4b1f", tracks: [2, 6, 10, 12, 13] },
+  { name: "Overprint", curator: "Faculty name", dot: "#e88a4f", tracks: [5, 9, 2, 14, 15, 16] },
   // END DEMO
 ];
 // Preview only: add #demo-4 (2 to 6) to the link to see several playlists, made by splitting the same 11 tracks
@@ -894,12 +904,12 @@ function build() {
       s.face.insertAdjacentHTML("beforeend", `<span class="hint">▶ Open · ${pl.tracks.length} tracks</span>`);
     }
   });
-  $list.innerHTML = `<span class="head">Input_${pad(count, 3)}&nbsp;&nbsp;Playlists</span>` + Array.from({ length: WEEKS }, (_, w) => {
+  $list.innerHTML = `<span class="head">Input_${pad(count, 3)}&nbsp;&nbsp;Playlists</span>` + Array.from({ length: Math.max(WEEKS, count + 1) }, (_, w) => {
     if (w > count) return ""; if (w === count) return `<div class="row open"><span class="dot"></span><span>Coming ${weekDate(w)}</span></div>`;
     const pl = PLAYLISTS[w];
     return `<button class="row" data-w="${w}"><span class="dot" style="background:${pl.dot}"></span><span class="name">${esc(pl.name)}</span><span class="grey">${pl.tracks.length} tracks · ${esc(pl.curator)}</span></button>`;
   }).join("");
-  document.getElementById("gridv").innerHTML = Array.from({ length: WEEKS }, (_, w) => {
+  document.getElementById("gridv").innerHTML = Array.from({ length: Math.max(WEEKS, count + 1) }, (_, w) => {
     if (w > count) return ""; if (w === count) return `<div class="gcell soon"><div class="gart"></div><div class="gname">Coming ${weekDate(w)}</div></div>`;
     const pl = PLAYLISTS[w];
     return `<button class="gcell" data-gw="${w}"><div class="gart" data-art="${w}"></div><div class="gname">${esc(pl.name)}</div><div class="gmeta">${pl.tracks.length} tracks · ${esc(pl.curator)}</div></button>`;
