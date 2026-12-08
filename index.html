@@ -1067,7 +1067,7 @@ document.getElementById("player").addEventListener("wheel", e => {
 addEventListener("keydown", e => { if (e.key === "ArrowRight" && focus < count - 1) { setOpen(false); setFocus(focus + 1); } if (e.key === "ArrowLeft" && focus > 0) { setOpen(false); setFocus(focus - 1); } });
 
 measure(); new ResizeObserver(measure).observe($stage);
-let startNight = true; try { startNight = localStorage.getItem("mfad-mode") !== "day"; } catch (e) {}
+let startNight = false; try { startNight = localStorage.getItem("mfad-mode") === "night"; } catch (e) {}  // Light by default; Dark only if the visitor picked it
 document.body.classList.toggle("dark", startNight); document.querySelectorAll("[data-mode]").forEach(btn => btn.setAttribute("aria-pressed", (btn.dataset.mode === "dark") === startNight)); route();
 build(); showList(false); pinList(); layout(); requestAnimationFrame(tick);
 Promise.all(COVER_IMG.map(im => im.decode().catch(() => {}))).then(() => { build(); if (!$full.hidden) expand(); });
