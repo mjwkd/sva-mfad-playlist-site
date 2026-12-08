@@ -685,26 +685,28 @@ body.dark .np .npc .ic:hover { background: rgba(255,255,255,.08); }
 
 <script>
 const TRACKS = [
-  { t: "glow", a: "Fred again.., Duskus, Four Tet, Joy Anonymous & Skrillex", u: "https://open.spotify.com/track/3i9QKRl5Ql3pgUfNdYBVTc" },
-  { t: "Oscar Winning Tears (Live at the Royal Albert Hall)", short: "Oscar Winning Tears", a: "RAYE", u: "https://music.apple.com/us/album/oscar-winning-tears-live-at-the-royal-albert-hall/1711656566?i=1711657036" },
-  { t: "Shayla", a: "Blondie", u: "https://open.spotify.com/track/1OGQGQgmbUnRStarwKxvrr" },
-  { t: "Slow Down", a: "Laufey", u: "https://open.spotify.com/track/4KLZOU5V5XuEkvytSgyW6u" },
-  { t: "Mutiny in Heaven", a: "The Birthday Party", u: "https://music.apple.com/us/album/mutiny-in-heaven/1641082500?i=1641082695" },
-  { t: "Lovely Day", a: "Bill Withers", u: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh" },
-  { t: "Dead Beat Club", a: "The B-52's", u: "https://open.spotify.com/track/73bJ24XyBd3cRlsyG91F07" },
-  { t: "Tess (slowed)", a: "Teuteu", u: "https://music.apple.com/us/album/tess-single/1767965124" },
-  { t: "Make the Logo Bigger", a: "Burn Back", u: "https://youtu.be/5AxwaszFbDw" },
-  { t: "Once in a Lifetime", a: "Talking Heads", u: "https://www.youtube.com/watch?v=5IsSpAOD6K8" },
-  { t: "I'm On My Way", a: "Rhiannon Giddens", u: "https://www.youtube.com/watch?v=a4Xlyi8Is98" },
+  { t: "glow", a: "Fred again.., Duskus, Four Tet, Joy Anonymous & Skrillex", u: "https://open.spotify.com/track/3i9QKRl5Ql3pgUfNdYBVTc", img: "Music211/v4/bb/00/6b/bb006b8e-2d17-7f1c-cedc-f76a70b3af1f/5021732456847.jpg" },
+  { t: "Oscar Winning Tears (Live at the Royal Albert Hall)", short: "Oscar Winning Tears", a: "RAYE", u: "https://music.apple.com/us/album/oscar-winning-tears-live-at-the-royal-albert-hall/1711656566?i=1711657036", img: "Music116/v4/69/c3/36/69c33679-6caa-2026-8aae-1d437d217e4f/197190126211.jpg" },
+  { t: "Shayla", a: "Blondie", u: "https://open.spotify.com/track/1OGQGQgmbUnRStarwKxvrr", img: "Music124/v4/4a/3f/a7/4a3fa743-85ad-e863-3ca5-d3ab4a23c448/15UMGIM18441.rgb.jpg" },
+  { t: "Slow Down", a: "Laufey", u: "https://open.spotify.com/track/4KLZOU5V5XuEkvytSgyW6u", img: "Music122/v4/be/19/38/be19382b-c333-1fb0-b228-57c2c038ea2d/5056167176800_1.jpg" },
+  { t: "Mutiny in Heaven", a: "The Birthday Party", u: "https://music.apple.com/us/album/mutiny-in-heaven/1641082500?i=1641082695", img: "Music122/v4/ca/62/2a/ca622a9b-9dc2-b079-3a49-528d8fa52ad7/22UMGIM28082.rgb.jpg" },
+  { t: "Lovely Day", a: "Bill Withers", u: "https://open.spotify.com/track/0bRXwKfigvpKZUurwqAlEh", img: "Music115/v4/17/26/59/17265978-5651-8466-6482-e6abf49fd1a6/886445193275.jpg" },
+  { t: "Dead Beat Club", a: "The B-52's", u: "https://open.spotify.com/track/73bJ24XyBd3cRlsyG91F07", img: "Music125/v4/7c/6d/24/7c6d2424-df86-ebca-d773-876a179cfda4/603497890378.jpg" },
+  { t: "Tess (slowed)", a: "Teuteu", u: "https://music.apple.com/us/album/tess-single/1767965124", img: "Music211/v4/22/ff/09/22ff09b0-02b9-978a-e848-564f2592f7bf/4062548099690.png" },
+  { t: "Make the Logo Bigger", a: "Burn Back", u: "https://youtu.be/5AxwaszFbDw", img: null },
+  { t: "Once in a Lifetime", a: "Talking Heads", u: "https://www.youtube.com/watch?v=5IsSpAOD6K8", img: "Music/87/5f/5b/mzi.zzquknhm.jpg" },
+  { t: "I'm On My Way", a: "Rhiannon Giddens", u: "https://www.youtube.com/watch?v=a4Xlyi8Is98", img: "Music123/v4/a4/48/76/a4487619-5a01-52e3-ded3-d6a7232fcdd7/075597925296.jpg" },
 ];
 
 const platOf = u => u.includes("spotify") ? "Spotify" : u.includes("apple") ? "Apple Music" : "YouTube";
 const TAGVAR = { "Spotify": "--t-spotify", "Apple Music": "--t-apple", "YouTube": "--t-youtube" };
+// img: album artwork on Apple's image server (the part of artworkUrl100 between /image/thumb/ and /100x100bb.jpg).
+// Leave it out and the page looks the track up in the iTunes Search API by itself; until then (or if nothing is found) it shows a drawn cover.
 // Demo tracks (marked "demo") fill out each playlist for this prototype; their links open a Spotify search
-const DEMO = [["Teardrop","Massive Attack"],["Hyperballad","Björk"],["Heroes","David Bowie"],["Blue Monday","New Order"],["Avril 14th","Aphex Twin"],
-  ["Nights","Frank Ocean"],["Midnight City","M83"],["Archangel","Burial"],["Nantes","Beirut"],["Love Will Tear Us Apart","Joy Division"],
-  ["Strawberry Letter 23","The Brothers Johnson"],["Svefn-g-englar","Sigur Rós"],["Clair de Lune","Claude Debussy"],["Pink + White","Frank Ocean"],["Windowlicker","Aphex Twin"]];
-DEMO.forEach(([t, a]) => TRACKS.push({ t, a, demo: true, u: "https://open.spotify.com/search/" + encodeURIComponent(t + " " + a) }));
+const DEMO = [["Teardrop","Massive Attack","Music115/v4/0a/98/55/0a98555b-8d9d-3b46-660a-b91261557d17/00724384559953.rgb.jpg"],["Hyperballad","Björk","Music116/v4/69/62/1c/69621c9a-514f-00cf-1de6-6e49f004fb28/075596174060.jpg"],["Heroes","David Bowie","Music115/v4/e2/65/b2/e265b2ae-48d5-9dd8-0251-6cd6c6c4eb53/190295842826.jpg"],["Blue Monday","New Order","Music114/v4/10/38/a1/1038a176-a759-df9a-6aa0-e8497bb0cfd0/190295211592.jpg"],["Avril 14th","Aphex Twin","Music221/v4/98/75/2f/98752fcb-0c8f-1e6e-cca3-2553ac9d46ab/0801061009236.png"],
+  ["Nights","Frank Ocean","Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg"],["Midnight City","M83","Music221/v4/73/c6/ed/73c6edb3-924c-27f0-28f8-1470906d6780/cover.jpg"],["Archangel","Burial","Music116/v4/9d/0f/1c/9d0f1c2b-2fae-d8ac-3920-ce9ec5bc85b5/7982.jpg"],["Nantes","Beirut","Music124/v4/31/c9/dd/31c9dd0c-4fe5-243b-a9fc-2aed7134c52e/656605365466.jpg"],["Love Will Tear Us Apart","Joy Division","Music124/v4/d8/1b/ab/d81bab25-6c62-0963-c703-629f7cd7c776/190295262402.jpg"],
+  ["Strawberry Letter 23","The Brothers Johnson","Music124/v4/9c/47/42/9c474299-0802-bf87-8cd4-91399c3f4ac2/00075021314726.rgb.jpg"],["Svefn-g-englar","Sigur Rós","Music114/v4/f7/34/fd/f734fd6c-aeca-8052-825c-706d1c665a8b/190296941856.jpg"],["Clair de Lune","Claude Debussy","Music123/v4/be/74/ef/be74ef9c-1a0b-b81f-fe2b-2a81573faddb/7899989968417.jpg"],["Pink + White","Frank Ocean","Music115/v4/bb/45/68/bb4568f3-68cd-619d-fbcb-4e179916545d/BlondCover-Final.jpg"],["Windowlicker","Aphex Twin","Music123/v4/81/20/73/812073f2-c437-fd1d-636d-6be5a4432747/0801061910532.png"]];
+DEMO.forEach(([t, a, img]) => TRACKS.push({ t, a, img, demo: true, u: "https://open.spotify.com/search/" + encodeURIComponent(t + " " + a) }));
 TRACKS.forEach(x => { x.p = platOf(x.u); });
 
 // Three playlists for now: the 11 tracks split in order (01-04, 05-08, 09-11) until each faculty member's list comes in
@@ -793,6 +795,44 @@ function demoArt(c, w, h, seed) {
   if (kind === 3) { c.fillStyle = pal[1]; c.beginPath(); c.moveTo(0, h); c.lineTo(w, h * r() * .5); c.lineTo(w, h); c.fill(); c.fillStyle = pal[2]; c.fillRect(w * .12, h * .12, w * .14, w * .14); }
 }
 const art = TRACKS.map((x, i) => { const cv = document.createElement("canvas"); cv.width = cv.height = 640; const c = cv.getContext("2d", { willReadFrequently: true }); ART[i] ? ART[i](c, 640, 640) : demoArt(c, 640, 640, i); grain(c, 640, 640, 22, i + 7); return cv; });
+
+// iTunes Search API, one shared JSONP lookup per track (also used by the Now playing previews). Results are kept for a week.
+const ITUNES_TTL = 7 * 864e5, itunesMem = {};
+function itunes(x) {
+  const key = `${x.short || x.t} ${x.a.split(",")[0]}`;
+  if (itunesMem[key]) return itunesMem[key];
+  try { const c = JSON.parse(localStorage.getItem("mfad-it:" + key)); if (c && Date.now() - c.at < ITUNES_TTL) return itunesMem[key] = Promise.resolve(c.r); } catch (e) {}
+  return itunesMem[key] = new Promise(res => {
+    const cb = "itcb" + Math.random().toString(36).slice(2), sc = document.createElement("script");
+    const done = (r, keep) => { if (!window[cb]) return; delete window[cb]; sc.remove(); if (keep) try { localStorage.setItem("mfad-it:" + key, JSON.stringify({ at: Date.now(), r })); } catch (e) {} res(r); };
+    window[cb] = d => { const r = (d.results || [])[0]; done(r ? { art: r.artworkUrl100 || null, preview: r.previewUrl || null } : null, true); };
+    sc.onerror = () => done(null); setTimeout(() => done(null), 5000);
+    sc.src = `https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(key)}&callback=${cb}`;
+    document.head.append(sc);
+  });
+}
+// Real album art: drawn over the generated cover once it loads, and every small copy on screen is redrawn.
+// If the image can't load, the generated cover stays.
+const artCopies = TRACKS.map(() => []);
+function artCopy(i, size) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = size; cv.getContext("2d").drawImage(art[i], 0, 0, size, size);
+  artCopies[i] = artCopies[i].filter(c => c.isConnected); artCopies[i].push(cv); return cv;
+}
+const MZ = (path, px) => `https://is1-ssl.mzstatic.com/image/thumb/${path}/${px}x${px}bb.jpg`;
+function loadArt(i, url) {
+  const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
+  im.onload = () => {
+    const c = art[i].getContext("2d"), s = Math.min(im.naturalWidth, im.naturalHeight);
+    c.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 640, 640); art[i].real = true;
+    artCopies[i] = artCopies[i].filter(cv => cv.isConnected);
+    artCopies[i].forEach(cv => cv.getContext("2d").drawImage(art[i], 0, 0, cv.width, cv.height));
+  };
+  im.src = url;
+}
+TRACKS.forEach((x, i) => {
+  if (x.img) loadArt(i, MZ(x.img, 600));
+  else if (x.img === undefined) itunes(x).then(r => { if (r && r.art) loadArt(i, r.art.replace(/\/\d+x\d+bb\./, "/600x600bb.")); });
+});
 function coverOf(pl) {
   if (pl.cover !== undefined) { const cv = document.createElement("canvas"); cv.width = cv.height = 640; const im = COVER_IMG[pl.cover], c = cv.getContext("2d"); c.fillStyle = pl.sleeve || getComputedStyle($app).getPropertyValue("--sleeve").trim() || "#f9f8f4"; c.fillRect(0, 0, 640, 640); grain(c, 640, 640, 10, 99 + pl.cover); if (im.complete) c.drawImage(im, 44, 44, 552, 552); return cv; }
   // one image per playlist: a ring for each faculty-picked track (demo tracks left out), in that track's colour, from the outside in
@@ -805,7 +845,7 @@ function coverOf(pl) {
   grain(c, 640, 640, 18, 99);
   return cv;
 }
-const thumb = i => { const cv = document.createElement("canvas"); cv.width = cv.height = 60; cv.getContext("2d").drawImage(art[i], 0, 0, 60, 60); return cv; };
+const thumb = i => artCopy(i, 60);
 
 const $app = document.getElementById("player");
 function setMode(night) {
@@ -927,8 +967,7 @@ function expand() {
   pl.tracks.forEach((t, k) => {
     const x = TRACKS[t], li = document.createElement("li");
     li.innerHTML = `<a class="crow" href="${linkFor(x)}" target="_blank" rel="noopener" style="animation-delay:${k * 30}ms"><span class="no">${pad(k + 1)}</span><span class="th"></span><span class="tt"><span class="ti">${esc(x.short || x.t)}${x.demo ? '<span class="demo">demo</span>' : ''}</span><span class="ar">${esc(x.a)}</span></span><span class="go">Play ↗</span></a>`;
-    const cv = document.createElement("canvas"); cv.width = cv.height = 104; cv.getContext("2d").drawImage(art[t], 0, 0, 104, 104);
-    li.querySelector(".th").replaceWith(cv);
+    li.querySelector(".th").replaceWith(artCopy(t, 104));
     chart.appendChild(li);
   });
   $full.querySelector("#back").onclick = () => { collapse(); setOpen(false); };
@@ -1007,7 +1046,7 @@ let startNight = true; try { startNight = localStorage.getItem("mfad-mode") !== 
 document.body.classList.toggle("dark", startNight); document.querySelectorAll("[data-mode]").forEach(btn => btn.setAttribute("aria-pressed", (btn.dataset.mode === "dark") === startNight)); route();
 build(); showList(false); pinList(); layout(); requestAnimationFrame(tick);
 Promise.all(COVER_IMG.map(im => im.decode().catch(() => {}))).then(() => { build(); if (!$full.hidden) expand(); });
-document.fonts && document.fonts.ready.then(() => { const c = art[8].getContext("2d"); ART[8](c, 640, 640); grain(c, 640, 640, 22, 15); build(); });
+document.fonts && document.fonts.ready.then(() => { if (art[8].real) return; const c = art[8].getContext("2d"); ART[8](c, 640, 640); grain(c, 640, 640, 22, 15); build(); });
 
 // "SVA MFA DESIGN" spans the full width between the side margins, like the Figma homepage
 function fitHero() {
@@ -1047,7 +1086,7 @@ addEventListener("resize", () => { pinList(); if (!$list.hidden) placeList(); })
 (function () {
   const w = PLAYLISTS.length - 1, pl = PLAYLISTS[w];
   const $ = id => document.getElementById(id), np = $("np"), audio = new Audio();
-  let k = 0, playing = false, silent = false, t0 = 0, held = 0, cache = {};
+  let k = 0, playing = false, silent = false, t0 = 0, held = 0;
   const LEN = 30000;
   const label = () => { ["lpLbl", "npLbl", "npSl"].forEach(id => $(id).replaceChildren(coverOf(pl))); };
   label(); Promise.all(COVER_IMG.map(im => im.decode().catch(() => {}))).then(label);
@@ -1060,19 +1099,8 @@ addEventListener("resize", () => { pinList(); if (!$list.hidden) placeList(); })
     $("npOpen").href = linkFor(x);
     $("npP").style.width = "0%";
   }
-  // JSONP lookup (the iTunes Search API supports a callback parameter)
-  function preview(x) {
-    const key = `${x.short || x.t} ${x.a}`;
-    if (cache[key] !== undefined) return Promise.resolve(cache[key]);
-    return new Promise(res => {
-      const cb = "itcb" + Math.random().toString(36).slice(2), sc = document.createElement("script");
-      const done = v => { cache[key] = v; delete window[cb]; sc.remove(); res(v); };
-      window[cb] = d => done((d.results && d.results[0] && d.results[0].previewUrl) || null);
-      sc.onerror = () => done(null); setTimeout(() => window[cb] && done(null), 4000);
-      sc.src = `https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(key)}&callback=${cb}`;
-      document.head.append(sc);
-    });
-  }
+  // the shared iTunes lookup (JSONP) gives each track's 30-second preview
+  const preview = x => itunes(x).then(r => (r && r.preview) || null);
   async function start() {
     const url = await preview(cur());
     if (!playing) return;
