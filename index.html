@@ -595,6 +595,11 @@ body.dark .np .npc .ic:hover { background: rgba(255,255,255,.08); }
 .gname { font-size: 18px !important; line-height: 22px !important; margin-top: 14px !important; }
 .gmeta { font-size: 13px !important; margin-top: 4px !important; }
 @media (max-width: 720px) { .gridv { grid-template-columns: minmax(0, 1fr) !important; gap: 36px !important; } }
+/* list panel: scrolls on its own when it is taller than the screen; at its ends the wheel carries on to the page */
+.app .wlist { max-height: var(--list-max, min(62vh, 520px)) !important; overscroll-behavior: auto; scrollbar-width: thin; }
+/* hovering a name in the list points at that playlist in Grid view */
+.gcell.hl .gart { outline: 2px solid var(--ink); outline-offset: 4px; }
+.gcell.hl .gname { text-decoration: underline; text-underline-offset: 3px; }
 </style>
 
 <header class="site">
@@ -903,6 +908,9 @@ function placeList() {
   // a popover panel on the right, just under the List button's row
   const app = document.getElementById("player").getBoundingClientRect(), b = document.getElementById("listbtn").getBoundingClientRect();
   $list.style.left = ""; $list.style.height = ""; $list.style.top = (b.bottom - app.top + 10) + "px";
+  // the panel ends 24px above the bottom of the screen (measured with the page at the top), so long lists scroll inside it
+  const topOnPage = b.bottom + scrollY + 10;
+  $list.style.setProperty("--list-max", Math.max(260, innerHeight - topOnPage - 24) + "px");
 }
 function showList(on) { $list.hidden = !on; document.getElementById("player").classList.toggle("panelon", on); if (on) placeList(); const lb = document.getElementById("listbtn"); if (lb) { lb.setAttribute("aria-expanded", on); lb.classList.toggle("on", on); lb.textContent = on ? "List ✕" : "List →"; } $allbtn.setAttribute("aria-expanded", on); $allbtn.textContent = on ? "Close list" : `All playlists (${count}) →`; }
 $allbtn.onclick = () => showList($list.hidden);
@@ -916,6 +924,20 @@ $list.addEventListener("click", e => { const b = e.target.closest("button[data-w
   if (window.__view === "grid") { setFocus(w); expand(); return; }
   if (small()) showList(false);
   if (w === focus) setOpen(!opened); else setFocus(w); });
+
+// hovering a playlist name in the list moves the covers to it (Swipe) or marks its cover (Grid); clicking still selects
+let hoverT = 0;
+const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+$list.addEventListener("mouseover", e => {
+  if (!canHover.matches) return;
+  const b = e.target.closest("button[data-w]"); if (!b) return; const w = +b.dataset.w;
+  clearTimeout(hoverT);
+  hoverT = setTimeout(() => {
+    if (window.__view === "grid") { document.querySelectorAll("#gridv .gcell").forEach(c => c.classList.toggle("hl", +c.dataset.gw === w)); return; }
+    if (w !== focus) { setOpen(false); setFocus(w); }
+  }, 90);
+});
+$list.addEventListener("mouseleave", () => { clearTimeout(hoverT); document.querySelectorAll("#gridv .gcell.hl").forEach(c => c.classList.remove("hl")); });
 
 function fillInside() {
   const pl = PLAYLISTS[focus];
@@ -983,7 +1005,10 @@ function setFocus(w) {
   document.getElementById("pa").textContent = `${pl.tracks.length} tracks · ${pl.curator}`;
   if (window.__view && window.__view !== "swipe") { document.getElementById("pt").textContent = "All playlists"; document.getElementById("pa").textContent = `${count} playlists · a new one every Monday`; }
   $list.querySelectorAll(".row[data-w]").forEach(b => b.classList.toggle("on", +b.dataset.w === focus));
-  const onRow = $list.querySelector(".row.on"); if (onRow && !$list.hidden) onRow.scrollIntoView({ block: "nearest" });
+  // keep the highlighted row visible inside the panel without moving the page
+  const onRow = $list.querySelector(".row.on");
+  if (onRow && !$list.hidden) { const r = onRow.getBoundingClientRect(), l = $list.getBoundingClientRect();
+    if (r.top < l.top + 8) $list.scrollTop -= l.top + 8 - r.top; else if (r.bottom > l.bottom - 8) $list.scrollTop += r.bottom - (l.bottom - 8); }
   document.getElementById("now").innerHTML = `<span class="dot" style="background:${pl.dot}"></span><span>${esc(pl.name)}</span><span class="grey">&nbsp;· ${pl.tracks.length} tracks · ${esc(pl.curator)}</span>`;
   fillInside();
 }
